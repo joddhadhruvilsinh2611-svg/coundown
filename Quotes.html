@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Quotes App</title>
+</head>
+
+<body>
+
+    <div>
+        <h2>Quote of this year</h2>
+        <p id="quote">Lorem ipsum dolor sit amet. </p>
+        <p id="author"></p>
+    </div>
+
+    <script>
+        const quotes = [
+            {
+                quote: "Lorem ipsum dolor sit amet.",
+                author: "John"
+            },
+            {
+                quote: "Ipsum lorem coren sit john..",
+                author: "Coren"
+            },
+            {
+                quote: "Lorem dolor ipsum sit coren.",
+                author: "Charli"
+            }
+        ];
+
+        const displayQuotes = () => {
+            const rn = Math.floor(Math.random() * quotes.length);
+
+            let qt = document.getElementById("quote");
+            let auth = document.getElementById("author");
+
+            console.log(quotes[rn]);
+
+            qt.textContent = quotes[rn].quote;
+            auth.textContent = quotes[rn].author;
+        };
+
+        displayQuotes();
+
+        setInterval(() => {
+            displayQuotes();
+        }, 2000);
+    </script>
+
+</body>
+
+</html>

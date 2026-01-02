@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Countdown Timer</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .countdown {
+            text-align: center;
+            background: #00c6fc;
+            padding: 30px;
+            border-radius: 10px;
+            color: rgb(0, 0, 0);
+        }
+
+        #timer {
+            font-size: 40px;
+            margin: 20px 0;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            background: #f36a6a;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #000000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="countdown">
+        <h1>Countdown Timer</h1>
+        <div id="timer">00 : 00 : 00</div>
+        <button onclick="startCountdown()">Start</button>
+    </div>
+
+    <script>
+        let time = 1 * 60;
+        let countdown;
+
+        function startCountdown() {
+            clearInterval(countdown);
+
+            countdown = setInterval(() => {
+                let minutes = Math.floor(time / 60);
+                let seconds = time % 60;
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                document.getElementById("timer").innerHTML =
+                    `${minutes} : ${seconds}`;
+
+                if (time <= 0) {
+                    clearInterval(countdown);
+                    document.getElementById("timer").innerHTML = "Time's Up!";
+                }
+
+                time--;
+            }, 1000);
+        }
+
+    </script>
+</body>
+
+</html>
